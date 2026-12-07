@@ -40,8 +40,13 @@ The build also declares these plugins:
 ./mvnw compile spotbugs:spotbugs spotbugs:gui     # SpotBugs
 ```
 
-A GitHub Actions workflow in `.github/workflows/quality.yml` builds the project and runs the tests on
-every push and pull request.
+A GitHub Actions workflow in `.github/workflows/quality.yml` runs the tests on Java 17 for every push
+and pull request. Successful runs upload the JaCoCo report as the `jacoco-report` artifact for seven
+days. To review it, open the workflow run under **Actions** and download the artifact.
+
+Use the issue forms in `.github/ISSUE_TEMPLATE/` to document reproducible defects and significant
+quality or feature work. Include supporting evidence and acceptance criteria; close work issues only
+after the change has been verified.
 
 The first run takes a minute or two while dependencies download.
 

@@ -1,0 +1,39 @@
+name: Quality improvement / feature
+description: Plan a quality improvement, test, tool, or product feature.
+title: "[Quality]: "
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What problem or opportunity should this work address?
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Evidence and rationale
+      description: Explain the impact and cite relevant reports, metrics, or code behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable conditions that define completion.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Verification plan
+      description: Identify tests, analysis, or CI evidence needed before closing the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and dependencies
+      description: Note compatibility, determinism, save/replay, or other affected behavior.
+    validations:
+      required: false

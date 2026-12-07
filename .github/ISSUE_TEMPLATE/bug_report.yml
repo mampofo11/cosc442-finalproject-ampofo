@@ -1,0 +1,49 @@
+name: Defect / bug
+description: Record a reproducible defect or investigate a player report.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: For reports copied from BUGS.md, note that they are unconfirmed until reproduced.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is wrong, and what should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the seed, floor, and actions where relevant.
+      placeholder: |
+        1. Start a run with seed ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Actual result and evidence
+      description: Include messages, logs, screenshots, or other observations.
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Initial impact
+      options:
+        - High
+        - Medium
+        - Low
+        - Not assessed
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification plan
+      description: What test or observation would confirm the fix?
+    validations:
+      required: true
