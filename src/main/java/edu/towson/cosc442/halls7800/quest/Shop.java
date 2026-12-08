@@ -99,12 +99,18 @@ public class Shop {
         if (player.gold() < price) {
             return "\"That's " + price + " gold. Come back when the purse is heavier.\"";
         }
-        player.spendGold(price);
-        stock.remove(index);
-        id.identify(item);
-        if (!player.inventory().add(item)) {
+        if (!player.inventory().canAdd(item)) {
             return "\"Your pack's full. Even I can't fit more in there.\"";
         }
+        if (!player.spendGold(price)) {
+            return "\"That's " + price + " gold. Come back when the purse is heavier.\"";
+        }
+        if (!player.inventory().add(item)) {
+            player.addGold(price);
+            return "\"Your pack's full. Even I can't fit more in there.\"";
+        }
+        stock.remove(index);
+        id.identify(item);
         return "You buy " + item.describe(id) + " for " + price + " gold.";
     }
 
