@@ -40,6 +40,12 @@ The build also declares these plugins:
 ./mvnw compile spotbugs:spotbugs spotbugs:gui     # SpotBugs
 ```
 
+A JUnit ArchUnit rule also checks that production code outside `ui` and `app` does not depend on
+JavaFX. It runs with the regular test suite; see [ARCHUNIT_TESTING.md](ARCHUNIT_TESTING.md) for the
+Task 4 rationale and result.
+The risk-based deterministic-generation and replay test improvements are summarized in
+[TASK5_QUALITY_IMPROVEMENTS.md](TASK5_QUALITY_IMPROVEMENTS.md).
+
 A GitHub Actions workflow in `.github/workflows/quality.yml` runs the tests on Java 17 for every push
 and pull request. Successful runs upload the JaCoCo report as the `jacoco-report` artifact for seven
 days. To review it, open the workflow run under **Actions** and download the artifact.

@@ -16,11 +16,7 @@ class ReplayRunnerTest {
     @Test
     void savedRecordReplaysToTheSameState() {
         GameSession original = GameFactory.newGame(2024L, "Ada", Difficulty.GRADUATE);
-        for (int i = 0; i < 5; i++) {
-            original.submit(new MoveCommand(Direction.EAST));
-            original.submit(new SearchCommand());
-            original.submit(new WaitCommand());
-        }
+        playPattern(original, 5);
 
         RunRecord saved = RunRecord.parse(RunRecord.of(original).toText());
         GameSession restored = ReplayRunner.replay(saved);
@@ -28,5 +24,31 @@ class ReplayRunnerTest {
         assertEquals(original.turn(), restored.turn());
         assertEquals(original.player().position(), restored.player().position());
         assertEquals(original.render(), restored.render());
+    }
+
+    @Test
+    void savedRecordCanReconstructAnIntermediatePrefix() {
+        GameSession original = GameFactory.newGame(2024L, "Ada", Difficulty.GRADUATE);
+        playPattern(original, 5);
+
+        RunRecord saved = RunRecord.parse(RunRecord.of(original).toText());
+        GameSession expectedPrefix = GameFactory.newGame(2024L, "Ada", Difficulty.GRADUATE);
+        playPattern(expectedPrefix, 2);
+        GameSession replayedPrefix = ReplayRunner.replay(saved, 6);
+
+        assertEquals(expectedPrefix.turn(), replayedPrefix.turn());
+        assertEquals(expectedPrefix.player().position(), replayedPrefix.player().position());
+        assertEquals(expectedPrefix.player().hp(), replayedPrefix.player().hp());
+        assertEquals(expectedPrefix.player().satiety(), replayedPrefix.player().satiety());
+        assertEquals(expectedPrefix.render(), replayedPrefix.render());
+        assertEquals(RunRecord.of(expectedPrefix).actions(), RunRecord.of(replayedPrefix).actions());
+    }
+
+    private static void playPattern(GameSession game, int cycles) {
+        for (int i = 0; i < cycles; i++) {
+            game.submit(new MoveCommand(Direction.EAST));
+            game.submit(new SearchCommand());
+            game.submit(new WaitCommand());
+        }
     }
 }
