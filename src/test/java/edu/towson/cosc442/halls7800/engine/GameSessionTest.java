@@ -1,6 +1,7 @@
 package edu.towson.cosc442.halls7800.engine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import edu.towson.cosc442.halls7800.gen.FixedFloorSource;
@@ -16,16 +17,7 @@ class GameSessionTest {
 
     @BeforeEach
     void setUp() {
-        FixedFloorSource source = new FixedFloorSource()
-                .add("Hub",
-                        "#######",
-                        "#@.+.>#",
-                        "#######")
-                .add("Below",
-                        "#####",
-                        "#<..#",
-                        "#####");
-        game = new GameSession(1L, source, "Tester");
+        game = new GameSession(1L, floorSource(), "Tester");
     }
 
     @Test
@@ -44,5 +36,33 @@ class GameSessionTest {
 
         assertEquals(Terrain.DOOR_OPEN, game.floor().terrainAt(new Position(3, 1)));
         assertEquals(new Position(2, 1), game.player().position());
+    }
+
+    @Test
+    void turingNameShowsTheHiddenFlavorMessageWithoutTakingATurn() {
+        GameSession turing = new GameSession(1L, floorSource(), "tUrInG");
+
+        assertTrue(turing.messages().all().stream()
+                .anyMatch(entry -> entry.text().contains("A green cursor blinks")));
+        assertEquals(0, turing.turn());
+        assertTrue(turing.recording().isEmpty());
+    }
+
+    @Test
+    void otherNamesDoNotSeeTheHiddenFlavorMessage() {
+        assertFalse(game.messages().all().stream()
+                .anyMatch(entry -> entry.text().contains("A green cursor blinks")));
+    }
+
+    private static FixedFloorSource floorSource() {
+        return new FixedFloorSource()
+                .add("Hub",
+                        "#######",
+                        "#@.+.>#",
+                        "#######")
+                .add("Below",
+                        "#####",
+                        "#<..#",
+                        "#####");
     }
 }

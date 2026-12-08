@@ -74,6 +74,18 @@ class ReplayRunnerTest {
         assertEquals(saved.actions(), RunRecord.of(replayed).actions());
     }
 
+    @Test
+    void turingEasterEggIsRecreatedBySavedRunReplay() {
+        GameSession original = GameFactory.newGame(2024L, "Turing", Difficulty.GRADUATE);
+        RunRecord saved = RunRecord.parse(RunRecord.of(original).toText());
+        GameSession replayed = ReplayRunner.replay(saved);
+
+        assertEquals(original.messages().all().size(), replayed.messages().all().size());
+        assertTrue(replayed.messages().all().stream()
+                .anyMatch(entry -> entry.text().contains("A green cursor blinks")));
+        assertEquals(saved.actions(), RunRecord.of(replayed).actions());
+    }
+
     private static GameSession seededGameWithVisibleTarget() {
         GameSession game = GameFactory.newGame(2024L, "Ada", Difficulty.GRADUATE);
         moveToDownStairs(game);

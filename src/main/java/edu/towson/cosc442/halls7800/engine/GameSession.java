@@ -120,6 +120,9 @@ public class GameSession {
         scheduleMonstersOnCurrentFloor();
         refreshVisibility();
         message(floorSource.welcomeMessage());
+        if ("Turing".equalsIgnoreCase(playerName)) {
+            message("A green cursor blinks: HELLO, WORLD.");
+        }
     }
 
     /**
