@@ -66,7 +66,8 @@ Areas drawn dimmer with a bluish tint are places you have seen before but cannot
 
 - **Turns.** Nothing happens until you act. Faster monsters act more often than you.
 - **Combat.** Walk into a monster to attack. Sleeping monsters are easy to hit hard. Throw darts or
-  zap wands to fight from a distance.
+  potions, or zap wands, to fight from a distance. Thrown potions shatter on impact: harmful potions
+  can affect the monster, while beneficial potions are wasted.
 - **Health.** You heal slowly over time, except while poisoned, burning or starving. Rest with Space
   when nothing is around.
 - **Hunger.** Eat food (U) when you become hungry. Weak and starving adventurers suffer.
